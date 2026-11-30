@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bowl Season</title>
+<style>
+  @font-face { font-family: 'Anton'; src: url('fonts/anton-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Great Vibes'; src: url('fonts/great-vibes-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Barlow Condensed'; font-weight: 600; src: url('fonts/barlow-condensed-latin-600-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Barlow Condensed'; font-weight: 700; src: url('fonts/barlow-condensed-latin-700-normal.woff2') format('woff2'); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; background: #06142a; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  #stage { position: relative; flex-shrink: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: center center;
+    background: radial-gradient(90% 100% at 50% 20%, #23502f 0%, #12301b 55%, #071a0d 100%); font-family: 'Barlow Condensed', sans-serif; color: #fff; }
+  .snow { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+  .flake { position: absolute; top: -20px; border-radius: 50%; background: #fff; animation: fall linear infinite; }
+  @keyframes fall { to { transform: translate3d(var(--dx), 1120px, 0); } }
+  .z { position: relative; z-index: 2; }
+  .anton { font-family: 'Anton', sans-serif; text-transform: uppercase; }
+  .script { font-family: 'Great Vibes', cursive; color: #F2AF32; text-shadow: 0 6px 18px rgba(0,0,0,.45); }
+  .kicker { font-weight: 700; text-transform: uppercase; letter-spacing: 10px; color: #aed6ee; }
+  .footer { position: absolute; left: 0; right: 0; bottom: 0; height: 92px; z-index: 3; display: flex; align-items: center; gap: 26px; padding: 0 70px;
+    background: rgba(4,12,26,.85); border-top: 3px solid #F2AF32; }
+  .footer img { height: 72px; width: auto; }
+  .footer .tag { font-family: 'Anton', sans-serif; font-size: 34px; letter-spacing: 4px; text-transform: uppercase; color: #F2AF32; }
+  .footer .url { margin-left: auto; font-weight: 700; font-size: 30px; letter-spacing: 5px; text-transform: uppercase; color: #c2d7ef; }
+
+  .card { display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:26px 18px;
+    border-radius:18px; background:rgba(4,12,26,.8); border:3px solid rgba(242,175,50,.6); }
+  .card.hot { background:linear-gradient(160deg, #c8141c, #7a0c12); border-color:#F2AF32; }
+  .card .d { font-family:'Anton',sans-serif; font-size:58px; color:#F2AF32; letter-spacing:2px; }
+  .card.hot .d { color:#ffd166; }
+  .card .t { font-family:'Anton',sans-serif; font-size:56px; line-height:1.02; text-transform:uppercase; margin-top:8px; }
+  .card .s { font-weight:700; font-size:32px; letter-spacing:3px; text-transform:uppercase; color:#c2d7ef; margin-top:10px; }
+
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="snow" id="snow"></div>
+
+  <div class="z" style="position:absolute; top:50px; left:0; right:0; display:flex; flex-direction:column; align-items:center; text-align:center;">
+    <span class="kicker" style="font-size:42px; color:#ffd166;">College Football &#8226; Watch It Here</span>
+    <span class="anton" style="font-size:200px; line-height:.95; letter-spacing:4px; text-shadow:0 8px 0 #000, 0 18px 40px rgba(0,0,0,.5);">Bowl Season</span>
+    <span style="font-weight:700; font-size:46px; letter-spacing:6px; text-transform:uppercase; color:#F2AF32; margin-top:8px;">Every Game &#8226; Every TV &#8226; All December</span>
+  </div>
+  <div class="z" style="position:absolute; top:450px; left:90px; right:90px; display:grid; grid-template-columns:repeat(4, 1fr); gap:26px; height:420px;">
+    <div class="card"><span class="d">SAT 12/12</span><span class="t">Bowl Season Kicks Off</span><span class="s">Noon on ABC</span></div>
+    <div class="card hot"><span class="d">FRI 12/18</span><span class="t">Gasparilla Bowl</span><span class="s">Tampa &#8226; 2:30 &#8226; ESPN</span></div>
+    <div class="card hot"><span class="d">12/18 &#8211; 12/19</span><span class="t">CFP First Round</span><span class="s">4 CFP Games &#8226; 2 Days</span></div>
+    <div class="card"><span class="d">SAT 12/26</span><span class="t">Bowl Saturday</span><span class="s">5 Bowl Games &#8226; All Day</span></div>
+  </div>
+
+  <div class="footer">
+    <img src="uploads/St.peteLogo.webp" alt="Localz Sports Bar &amp; Grill">
+    <span class="tag">Every Bowl Game on Every TV</span>
+    <span class="url">www.localzsportsbar.com</span>
+  </div>
+</div>
+<script>
+  (function () {
+    var stage = document.getElementById('stage');
+    function fit() {
+      var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+      if (s && isFinite(s)) stage.style.transform = 'scale(' + s + ')';
+    }
+    fit(); window.addEventListener('resize', fit);
+    var snow = document.getElementById('snow'), seed = 51;
+    function r() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+    for (var i = 0; i < 45; i++) {
+      var f = document.createElement('div'), size = 3 + r() * 6;
+      f.className = 'flake';
+      f.style.left = (r() * 1920) + 'px';
+      f.style.width = f.style.height = size + 'px';
+      f.style.opacity = (0.3 + r() * 0.5).toFixed(2);
+      f.style.setProperty('--dx', ((r() - 0.5) * 160).toFixed(0) + 'px');
+      f.style.animationDuration = (9 + r() * 10).toFixed(1) + 's';
+      f.style.animationDelay = (-r() * 18).toFixed(1) + 's';
+      snow.appendChild(f);
+    }
+  })();
+</script>
+</body>
+</html>

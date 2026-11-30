@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bucs December</title>
+<style>
+  @font-face { font-family: 'Anton'; src: url('fonts/anton-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Great Vibes'; src: url('fonts/great-vibes-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Barlow Condensed'; font-weight: 600; src: url('fonts/barlow-condensed-latin-600-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Barlow Condensed'; font-weight: 700; src: url('fonts/barlow-condensed-latin-700-normal.woff2') format('woff2'); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; background: #06142a; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  #stage { position: relative; flex-shrink: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: center center;
+    background: radial-gradient(120% 110% at 50% -10%, #3a3f45 0%, #1c1f23 55%, #0b0c0e 100%); font-family: 'Barlow Condensed', sans-serif; color: #fff; }
+  .snow { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+  .flake { position: absolute; top: -20px; border-radius: 50%; background: #fff; animation: fall linear infinite; }
+  @keyframes fall { to { transform: translate3d(var(--dx), 1120px, 0); } }
+  .z { position: relative; z-index: 2; }
+  .anton { font-family: 'Anton', sans-serif; text-transform: uppercase; }
+  .script { font-family: 'Great Vibes', cursive; color: #F2AF32; text-shadow: 0 6px 18px rgba(0,0,0,.45); }
+  .kicker { font-weight: 700; text-transform: uppercase; letter-spacing: 10px; color: #aed6ee; }
+  .footer { position: absolute; left: 0; right: 0; bottom: 0; height: 92px; z-index: 3; display: flex; align-items: center; gap: 26px; padding: 0 70px;
+    background: rgba(4,12,26,.85); border-top: 3px solid #F2AF32; }
+  .footer img { height: 72px; width: auto; }
+  .footer .tag { font-family: 'Anton', sans-serif; font-size: 34px; letter-spacing: 4px; text-transform: uppercase; color: #F2AF32; }
+  .footer .url { margin-left: auto; font-weight: 700; font-size: 30px; letter-spacing: 5px; text-transform: uppercase; color: #c2d7ef; }
+
+  .row { display:grid; grid-template-columns: 250px 1fr 360px; align-items:center; gap:30px; padding:14px 40px;
+    background:rgba(4,12,26,.78); border-left:12px solid #d50a0a; border-radius:14px; }
+  .row.home { background:linear-gradient(90deg, rgba(213,10,10,.9), rgba(122,12,18,.9)); border-left-color:#F2AF32; }
+  .row .date { font-family:'Anton',sans-serif; font-size:56px; color:#F2AF32; letter-spacing:2px; }
+  .row .opp { font-family:'Anton',sans-serif; font-size:72px; text-transform:uppercase; letter-spacing:1px; }
+  .row .opp small { font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:40px; letter-spacing:4px; color:#ffd166; margin-right:16px; }
+  .row .time { text-align:right; font-weight:700; font-size:44px; letter-spacing:3px; text-transform:uppercase; color:#fff; }
+
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="snow" id="snow"></div>
+
+  <div class="z" style="position:absolute; top:40px; left:0; right:0; display:flex; align-items:center; justify-content:center; gap:40px;">
+    <img src="uploads/bucs-helmet-clean.webp" alt="" style="height:200px; width:auto; filter:drop-shadow(0 14px 30px rgba(0,0,0,.7));">
+    <div style="display:flex; flex-direction:column; align-items:flex-start;">
+      <span class="kicker" style="font-size:40px; color:#ffd166;">Every Game &#8226; Every TV</span>
+      <span class="anton" style="font-size:150px; line-height:.95; color:#d50a0a; text-shadow:0 6px 0 #000;">Bucs December</span>
+    </div>
+  </div>
+  <div class="z" style="position:absolute; top:300px; left:110px; right:110px; display:flex; flex-direction:column; gap:22px;">
+    <div class="row home"><span class="date">SUN 12/6</span><span class="opp"><small>VS</small>Chargers</span><span class="time">1:00 PM &#8226; CBS</span></div>
+    <div class="row"><span class="date">SUN 12/13</span><span class="opp"><small>AT</small>Ravens</span><span class="time">1:00 PM &#8226; FOX</span></div>
+    <div class="row home"><span class="date">SUN 12/20</span><span class="opp"><small>VS</small>Saints</span><span class="time">1:00 PM</span></div>
+    <div class="row"><span class="date">12/26&#8211;27</span><span class="opp"><small>AT</small>Falcons</span><span class="time">Date &amp; Time TBD</span></div>
+  </div>
+
+  <div class="footer">
+    <img src="uploads/St.peteLogo.webp" alt="Localz Sports Bar &amp; Grill">
+    <span class="tag">Your Bucs Home in DTSP</span>
+    <span class="url">www.localzsportsbar.com</span>
+  </div>
+</div>
+<script>
+  (function () {
+    var stage = document.getElementById('stage');
+    function fit() {
+      var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+      if (s && isFinite(s)) stage.style.transform = 'scale(' + s + ')';
+    }
+    fit(); window.addEventListener('resize', fit);
+    var snow = document.getElementById('snow'), seed = 21;
+    function r() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+    for (var i = 0; i < 40; i++) {
+      var f = document.createElement('div'), size = 3 + r() * 6;
+      f.className = 'flake';
+      f.style.left = (r() * 1920) + 'px';
+      f.style.width = f.style.height = size + 'px';
+      f.style.opacity = (0.3 + r() * 0.5).toFixed(2);
+      f.style.setProperty('--dx', ((r() - 0.5) * 160).toFixed(0) + 'px');
+      f.style.animationDuration = (9 + r() * 10).toFixed(1) + 's';
+      f.style.animationDelay = (-r() * 18).toFixed(1) + 's';
+      snow.appendChild(f);
+    }
+  })();
+</script>
+</body>
+</html>

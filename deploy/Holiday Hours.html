@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Holiday Hours</title>
+<style>
+  @font-face { font-family: 'Anton'; src: url('fonts/anton-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Great Vibes'; src: url('fonts/great-vibes-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Barlow Condensed'; font-weight: 600; src: url('fonts/barlow-condensed-latin-600-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Barlow Condensed'; font-weight: 700; src: url('fonts/barlow-condensed-latin-700-normal.woff2') format('woff2'); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; background: #06142a; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  #stage { position: relative; flex-shrink: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: center center;
+    background: radial-gradient(80% 100% at 50% 30%, #1d4478 0%, #0C2340 55%, #06142a 100%); font-family: 'Barlow Condensed', sans-serif; color: #fff; }
+  .snow { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+  .flake { position: absolute; top: -20px; border-radius: 50%; background: #fff; animation: fall linear infinite; }
+  @keyframes fall { to { transform: translate3d(var(--dx), 1120px, 0); } }
+  .z { position: relative; z-index: 2; }
+  .anton { font-family: 'Anton', sans-serif; text-transform: uppercase; }
+  .script { font-family: 'Great Vibes', cursive; color: #F2AF32; text-shadow: 0 6px 18px rgba(0,0,0,.45); }
+  .kicker { font-weight: 700; text-transform: uppercase; letter-spacing: 10px; color: #aed6ee; }
+  .footer { position: absolute; left: 0; right: 0; bottom: 0; height: 92px; z-index: 3; display: flex; align-items: center; gap: 26px; padding: 0 70px;
+    background: rgba(4,12,26,.85); border-top: 3px solid #F2AF32; }
+  .footer img { height: 72px; width: auto; }
+  .footer .tag { font-family: 'Anton', sans-serif; font-size: 34px; letter-spacing: 4px; text-transform: uppercase; color: #F2AF32; }
+  .footer .url { margin-left: auto; font-weight: 700; font-size: 30px; letter-spacing: 5px; text-transform: uppercase; color: #c2d7ef; }
+
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="snow" id="snow"></div>
+
+  <div class="z" style="position:absolute; top:170px; left:0; right:0; display:flex; flex-direction:column; align-items:center; text-align:center;">
+    <div class="script" style="font-size:120px; line-height:1;">Holiday Hours</div>
+    <div style="margin-top:50px; display:flex; flex-direction:column; align-items:center; padding:40px 110px; border-radius:24px;
+         background:linear-gradient(160deg, #c8141c 0%, #7a0c12 100%); border:4px solid #F2AF32; box-shadow:0 24px 50px rgba(0,0,0,.45);">
+      <span class="kicker" style="font-size:46px; color:#ffd166;">Christmas Eve &#8226; Thursday Dec 24</span>
+      <span class="anton" style="font-size:180px; line-height:1; margin-top:10px;">Open Until 8 PM</span>
+    </div>
+    <div style="margin-top:46px; font-weight:700; font-size:48px; letter-spacing:6px; text-transform:uppercase; color:#c2d7ef;">
+      Merry Christmas from all of us at Localz
+    </div>
+  </div>
+
+  <div class="footer">
+    <img src="uploads/St.peteLogo.webp" alt="Localz Sports Bar &amp; Grill">
+    <span class="tag">Downtown St. Pete's #1 Sports Bar</span>
+    <span class="url">www.localzsportsbar.com</span>
+  </div>
+</div>
+<script>
+  (function () {
+    var stage = document.getElementById('stage');
+    function fit() {
+      var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+      if (s && isFinite(s)) stage.style.transform = 'scale(' + s + ')';
+    }
+    fit(); window.addEventListener('resize', fit);
+    var snow = document.getElementById('snow'), seed = 41;
+    function r() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+    for (var i = 0; i < 60; i++) {
+      var f = document.createElement('div'), size = 3 + r() * 6;
+      f.className = 'flake';
+      f.style.left = (r() * 1920) + 'px';
+      f.style.width = f.style.height = size + 'px';
+      f.style.opacity = (0.3 + r() * 0.5).toFixed(2);
+      f.style.setProperty('--dx', ((r() - 0.5) * 160).toFixed(0) + 'px');
+      f.style.animationDuration = (9 + r() * 10).toFixed(1) + 's';
+      f.style.animationDelay = (-r() * 18).toFixed(1) + 's';
+      snow.appendChild(f);
+    }
+  })();
+</script>
+</body>
+</html>

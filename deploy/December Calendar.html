@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>December Calendar</title>
+<style>
+  @font-face { font-family: 'Anton'; src: url('fonts/anton-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Great Vibes'; src: url('fonts/great-vibes-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Barlow Condensed'; font-weight: 600; src: url('fonts/barlow-condensed-latin-600-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Barlow Condensed'; font-weight: 700; src: url('fonts/barlow-condensed-latin-700-normal.woff2') format('woff2'); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; background: #06142a; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  #stage { position: relative; flex-shrink: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: center center;
+    background: radial-gradient(120% 120% at 50% 20%, #13284a 0%, #081327 70%); font-family: 'Barlow Condensed', sans-serif; color: #fff; }
+  .snow { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+  .flake { position: absolute; top: -20px; border-radius: 50%; background: #fff; animation: fall linear infinite; }
+  @keyframes fall { to { transform: translate3d(var(--dx), 1120px, 0); } }
+  .z { position: relative; z-index: 2; }
+  .anton { font-family: 'Anton', sans-serif; text-transform: uppercase; }
+  .script { font-family: 'Great Vibes', cursive; color: #F2AF32; text-shadow: 0 6px 18px rgba(0,0,0,.45); }
+  .kicker { font-weight: 700; text-transform: uppercase; letter-spacing: 10px; color: #aed6ee; }
+  .footer { position: absolute; left: 0; right: 0; bottom: 0; height: 92px; z-index: 3; display: flex; align-items: center; gap: 26px; padding: 0 70px;
+    background: rgba(4,12,26,.85); border-top: 3px solid #F2AF32; }
+  .footer img { height: 72px; width: auto; }
+  .footer .tag { font-family: 'Anton', sans-serif; font-size: 34px; letter-spacing: 4px; text-transform: uppercase; color: #F2AF32; }
+  .footer .url { margin-left: auto; font-weight: 700; font-size: 30px; letter-spacing: 5px; text-transform: uppercase; color: #c2d7ef; }
+
+  .dow { background:#F2AF32; border-radius:6px; text-align:center; font-family:'Anton',sans-serif; font-size:28px; line-height:40px; letter-spacing:3px; color:#0C2340; }
+  .cell { position:relative; overflow:hidden; border-radius:8px; padding:6px 12px; display:flex; flex-direction:column; gap:3px;
+    background:rgba(255,255,255,.05); border:2px solid rgba(174,214,238,.18); }
+  .cell.blank { background:transparent; border-color:transparent; }
+  .cell.bucs { background:linear-gradient(160deg, #c8141c 0%, #7a0c12 100%); border-color:#F2AF32; }
+  .cell.col { background:rgba(242,175,50,.16); border-color:#F2AF32; }
+  .cell.hol { background:linear-gradient(160deg, #17692f 0%, #0a3a1a 100%); border-color:#F2AF32; }
+  .cell .n { font-family:'Anton',sans-serif; font-size:30px; line-height:1; }
+  .cell.bucs .n { color:#ffd257; } .cell.col .n { color:#F2AF32; } .cell.hol .n { color:#ffd257; }
+  .cell .k { font-weight:700; font-size:21px; line-height:1.05; letter-spacing:1.5px; text-transform:uppercase; }
+  .cell .t { font-weight:700; font-size:26px; line-height:1.02; text-transform:uppercase; color:#fff; }
+  .wk { flex:1 1 auto; display:flex; align-items:center; justify-content:center; gap:10px; text-align:center; padding:12px 10px; border-radius:8px;
+    background:rgba(4,12,26,.7); border:2px solid rgba(242,175,50,.5); }
+  .wk b { white-space:nowrap; font-family:'Anton',sans-serif; font-size:28px; color:#F2AF32; letter-spacing:2px; font-weight:400; }
+  .wk span { white-space:nowrap; font-weight:700; font-size:23px; line-height:1.05; text-transform:uppercase; }
+  .footer { height:70px; } .footer img { height:56px; } .footer .tag { font-size:28px; } .footer .url { font-size:26px; }
+
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="snow" id="snow"></div>
+
+  <div class="z" style="position:absolute; inset:24px 40px 84px; display:flex; flex-direction:column; gap:10px;">
+    <div style="display:flex; align-items:baseline; gap:22px; height:96px;">
+      <span class="anton" style="font-size:104px; line-height:.95; letter-spacing:3px;">December</span>
+      <span class="anton" style="font-size:64px; color:#F2AF32;">2026</span>
+      <div style="margin-left:auto; display:flex; gap:26px; align-self:center;">
+        <span style="display:flex; align-items:center; gap:10px; font-weight:700; font-size:26px; letter-spacing:2px; text-transform:uppercase;"><i style="width:26px;height:26px;border-radius:6px;background:linear-gradient(160deg,#c8141c,#7a0c12);border:2px solid #F2AF32;"></i>Bucs Watch Party</span>
+        <span style="display:flex; align-items:center; gap:10px; font-weight:700; font-size:26px; letter-spacing:2px; text-transform:uppercase;"><i style="width:26px;height:26px;border-radius:6px;background:rgba(242,175,50,.22);border:2px solid #F2AF32;"></i>Bowl Games</span>
+        <span style="display:flex; align-items:center; gap:10px; font-weight:700; font-size:26px; letter-spacing:2px; text-transform:uppercase;"><i style="width:26px;height:26px;border-radius:6px;background:linear-gradient(160deg,#17692f,#0a3a1a);border:2px solid #F2AF32;"></i>Holiday</span>
+      </div>
+    </div>
+    <div style="display:flex; gap:8px;">
+      <div class="wk"><b>MON</b><span>Free Pool &#8226; $10 Burgers</span></div><div class="wk"><b>TUE</b><span>Taco Tuesday</span></div><div class="wk"><b>WED</b><span>Trivia &#8226; Wiener Wed</span></div><div class="wk"><b>THU</b><span>$1 Wing Thursday</span></div><div class="wk"><b>FRI</b><span>Philly Friday</span></div><div class="wk"><b>M&#8211;F</b><span>Happy Hour 3&#8211;6 PM</span></div><div class="wk"><b>10 PM+</b><span>$1 Wingz Nightly</span></div>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:8px;">
+      <div class="dow">SUN</div><div class="dow">MON</div><div class="dow">TUE</div><div class="dow">WED</div><div class="dow">THU</div><div class="dow">FRI</div><div class="dow">SAT</div>
+    </div>
+    <div style="flex:1; min-height:0; display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); grid-template-rows:repeat(5, minmax(0,1fr)); gap:8px;">
+      <div class="cell blank"></div><div class="cell blank"></div><div class="cell "><span class="n">1</span></div><div class="cell "><span class="n">2</span><div style="display:flex;flex-direction:column;"><span class="k" style="color:#F2AF32">Trivia &#8226; 7:30 PM</span><span class="t">Win Prizes</span></div></div><div class="cell "><span class="n">3</span><div style="display:flex;flex-direction:column;"><span class="k" style="color:#aed6ee">TNF &#8226; 8:15 PM</span><span class="t">Chiefs at Rams</span></div></div><div class="cell "><span class="n">4</span></div><div class="cell "><span class="n">5</span></div><div class="cell bucs"><span class="n">6</span><div style="display:flex;flex-direction:column;"><span class="k" style="color:#ffd257">Bucs &#8226; 1 PM</span><span class="t">vs. Chargers</span></div></div><div class="cell "><span class="n">7</span><div style="display:flex;flex-direction:column;"><span class="k" style="color:#aed6ee">Monday Night Football</span></div></div><div class="cell "><span class="n">8</span></div><div class="cell "><span class="n">9</span><div style="display:flex;flex-direction:column;"><span class="k" style="color:#F2AF32">Trivia &#8226; 7:30 PM</span><span class="t">Win Prizes</span></div></div><div class="cell "><span class="n">10</span><div style="display:flex;flex-direction:column;"><span class="k" style="color:#aed6ee">TNF &#8226; 8:15 PM</span><span class="t">Vikings at Patriots</span></div></div><div class="cell "><span class="n">11</span></div><div class="cell col"><span class="n">12</span><div style="display:flex;flex-direction:column;"><span class="k" style="color:#F2AF32">Bowl Season</span><span class="t">Kicks Off</span></div></div><div class="cell bucs"><span class="n">13</span><div style="display:flex;flex-direction:column;"><span class="k" style="color:#ffd257">Bucs &#8226; 1 PM</span><span class="t">at Ravens</span></div></div><div class="cell "><span class="n">14</span><div style="display:flex;flex-direction:column;"><span class="k" style="color:#aed6ee">Monday Night Football</span></div></div><div class="cell "><span class="n">15</span></div><div class="cell "><span class="n">16</span><div style="display:flex;flex-direction:column;"><span class="k" style="color:#F2AF32">Trivia &#8226; 7:30 PM</span><span class="t">Win Prizes</span></div></div><div class="cell "><span class="n">17</span><div style="display:flex;flex-direction:column;"><span class="k" style="color:#aed6ee">Thursday Night Football</span></div></div><div class="cell col"><span class="n">18</span><div style="display:flex;flex-direction:column;"><span class="k" style="color:#F2AF32">Gasparilla Bowl &#8226; 2:30</span></div><div style="display:flex;flex-direction:column;"><span class="k" style="color:#F2AF32">CFP Round 1 &#8226; 8 PM</span></div></div><div class="cell col"><span class="n">19</span><div style="display:flex;flex-direction:column;"><span class="k" style="color:#F2AF32">CFP First Round</span><span class="t">Triple-Header</span></div></div><div class="cell bucs"><span class="n">20</span><div style="display:flex;flex-direction:column;"><span class="k" style="color:#ffd257">Bucs &#8226; 1 PM</span><span class="t">vs. Saints</span></div></div><div class="cell "><span class="n">21</span><div style="display:flex;flex-direction:column;"><span class="k" style="color:#aed6ee">Monday Night Football</span></div></div><div class="cell "><span class="n">22</span></div><div class="cell "><span class="n">23</span><div style="display:flex;flex-direction:column;"><span class="k" style="color:#F2AF32">Trivia &#8226; 7:30 PM</span><span class="t">Win Prizes</span></div></div><div class="cell hol"><span class="n">24</span><div style="display:flex;flex-direction:column;"><span class="k" style="color:#ffd257">Christmas Eve</span><span class="t">Open Til 8 PM</span></div></div><div class="cell hol"><span class="n">25</span><div style="display:flex;flex-direction:column;"><span class="k" style="color:#ffd257">Merry</span><span class="t">Christmas</span></div></div><div class="cell col"><span class="n">26</span><div style="display:flex;flex-direction:column;"><span class="k" style="color:#F2AF32">Bowl Saturday</span><span class="t">5 Games</span></div></div><div class="cell bucs"><span class="n">27</span><div style="display:flex;flex-direction:column;"><span class="k" style="color:#ffd257">Bucs at Falcons*</span><span class="t">Sat or Sun</span></div></div><div class="cell "><span class="n">28</span><div style="display:flex;flex-direction:column;"><span class="k" style="color:#aed6ee">Monday Night Football</span></div></div><div class="cell "><span class="n">29</span></div><div class="cell "><span class="n">30</span><div style="display:flex;flex-direction:column;"><span class="k" style="color:#F2AF32">Trivia &#8226; 7:30 PM</span><span class="t">Win Prizes</span></div></div><div class="cell hol"><span class="n">31</span><div style="display:flex;flex-direction:column;"><span class="k" style="color:#ffd257">New Year’s Eve</span><span class="t">Midnight Champagne Toast</span></div></div><div class="cell blank"></div><div class="cell blank"></div>
+    </div>
+    <div style="font-weight:600; font-size:22px; letter-spacing:2px; text-transform:uppercase; color:#aecbe8;">*Bucs at Falcons date &amp; time set by the NFL &#8226; Schedule subject to change</div>
+  </div>
+
+  <div class="footer">
+    <img src="uploads/St.peteLogo.webp" alt="Localz Sports Bar &amp; Grill">
+    <span class="tag">Game &amp; Event Calendar</span>
+    <span class="url">www.localzsportsbar.com</span>
+  </div>
+</div>
+<script>
+  (function () {
+    var stage = document.getElementById('stage');
+    function fit() {
+      var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+      if (s && isFinite(s)) stage.style.transform = 'scale(' + s + ')';
+    }
+    fit(); window.addEventListener('resize', fit);
+    var snow = document.getElementById('snow'), seed = 61;
+    function r() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+    for (var i = 0; i < 30; i++) {
+      var f = document.createElement('div'), size = 3 + r() * 6;
+      f.className = 'flake';
+      f.style.left = (r() * 1920) + 'px';
+      f.style.width = f.style.height = size + 'px';
+      f.style.opacity = (0.3 + r() * 0.5).toFixed(2);
+      f.style.setProperty('--dx', ((r() - 0.5) * 160).toFixed(0) + 'px');
+      f.style.animationDuration = (9 + r() * 10).toFixed(1) + 's';
+      f.style.animationDelay = (-r() * 18).toFixed(1) + 's';
+      snow.appendChild(f);
+    }
+  })();
+</script>
+</body>
+</html>
