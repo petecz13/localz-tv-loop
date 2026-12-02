@@ -297,3 +297,35 @@ write('December Calendar.html', 'December Calendar', css=CAL_CSS, seed=61, flake
     wk=''.join('<div class="wk"><b>%s</b><span>%s</span></div>' % w for w in weekly),
     dows=''.join('<div class="dow">%s</div>' % d for d in ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT']),
     cells=''.join(cells)))
+
+# ── 7. Christmas Football (NFL Christmas Eve + Christmas Day) ──────────────
+XMAS_FB_CSS = """
+  .grp { font-family:'Anton',sans-serif; font-size:40px; letter-spacing:4px; text-transform:uppercase; color:#ffd166; margin:6px 0 0 6px; }
+  .grp small { font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:34px; letter-spacing:5px; color:#aed6ee; margin-left:18px; }
+  .gm { display:grid; grid-template-columns: 230px 1fr 330px; align-items:center; gap:30px; padding:6px 40px;
+    background:rgba(4,12,26,.78); border-left:12px solid #17692f; border-radius:14px; }
+  .gm.eve { background:linear-gradient(90deg, rgba(200,20,28,.92), rgba(122,12,18,.92)); border-left-color:#F2AF32; }
+  .gm .tm { font-family:'Anton',sans-serif; font-size:60px; color:#F2AF32; letter-spacing:2px; }
+  .gm.eve .tm { color:#ffd166; }
+  .gm .mu { font-family:'Anton',sans-serif; font-size:68px; text-transform:uppercase; letter-spacing:1px; }
+  .gm .mu small { font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:40px; letter-spacing:4px; color:#ffd166; margin:0 16px; }
+  .gm .nw { text-align:right; font-weight:700; font-size:46px; letter-spacing:4px; text-transform:uppercase; color:#fff; }
+"""
+write('Christmas Football.html', 'Christmas Football', css=XMAS_FB_CSS, seed=71, flakes=55, tag='Holiday Football on Every TV', body="""
+  <div class="z" style="position:absolute; top:22px; left:0; right:0; display:flex; align-items:center; justify-content:center; gap:44px;">
+    <img src="uploads/localz-xmas-logo.webp" alt="" style="height:230px; width:auto; filter:drop-shadow(0 18px 34px rgba(0,0,0,.55));">
+    <div style="display:flex; flex-direction:column; align-items:flex-start;">
+      <span class="kicker" style="font-size:36px; color:#ffd166;">NFL Holiday Games</span>
+      <span class="script" style="font-size:84px; line-height:1;">Christmas</span>
+      <span class="anton" style="font-size:128px; line-height:.92; text-shadow:0 8px 0 #9b0f18, 0 18px 40px rgba(0,0,0,.5);">Football</span>
+    </div>
+  </div>
+  <div class="z" style="position:absolute; top:296px; left:120px; right:120px; display:flex; flex-direction:column; gap:12px;">
+    <div class="grp">Christmas Eve<small>Thursday Dec 24</small></div>
+    <div class="gm eve"><span class="tm">8:15 PM</span><span class="mu">Texans<small>AT</small>Eagles</span><span class="nw">Prime Video</span></div>
+    <div class="grp">Christmas Day<small>Friday Dec 25 &#8226; Tripleheader</small></div>
+    <div class="gm"><span class="tm">1:00 PM</span><span class="mu">Packers<small>AT</small>Bears</span><span class="nw">Netflix</span></div>
+    <div class="gm"><span class="tm">4:30 PM</span><span class="mu">Bills<small>AT</small>Broncos</span><span class="nw">Netflix</span></div>
+    <div class="gm"><span class="tm">8:15 PM</span><span class="mu">Rams<small>AT</small>Seahawks</span><span class="nw">FOX</span></div>
+  </div>
+""")
