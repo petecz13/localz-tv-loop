@@ -4,26 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Beach Bar Now Open</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <style>
+  @font-face { font-family: 'Anton'; src: url('fonts/anton-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Barlow Condensed'; font-weight: 600; src: url('fonts/barlow-condensed-latin-600-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Barlow Condensed'; font-weight: 700; src: url('fonts/barlow-condensed-latin-700-normal.woff2') format('woff2'); }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { width: 100%; height: 100%; background: #0d1f38; overflow: hidden; display: flex; align-items: center; justify-content: center; }
-  @keyframes nb-glow { 0%,100% { text-shadow: 0 8px 0 #c12231, 0 18px 40px rgba(0,0,0,.45); } 50% { text-shadow: 0 8px 0 #c12231, 0 18px 60px rgba(43,181,208,.65); } }
   @keyframes nb-float { 0%,100% { transform: rotate(-1.5deg) translateY(0); } 50% { transform: rotate(-1.5deg) translateY(-10px); } }
-  @keyframes nb-shine { 0% { transform: translateX(-120%) skewX(-20deg); } 60%,100% { transform: translateX(260%) skewX(-20deg); } }
 
   #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; transform-origin: center center;
     background: radial-gradient(120% 90% at 70% 10%, #1f6f8f 0%, #16466b 38%, #0d1f38 80%); font-family: 'Barlow Condensed', sans-serif; }
   .waves { position: absolute; inset: 0; pointer-events: none; opacity: .09;
     background-image: repeating-radial-gradient(circle at 15% 120%, transparent 0 38px, #fff 38px 41px); }
 
-  .banner { position: absolute; top: 34px; left: 60px; right: 60px; height: 222px; border-radius: 14px; overflow: hidden;
-    box-shadow: 0 18px 40px rgba(0,0,0,.45); border: 4px solid #f4eedf; }
-  .banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .signs { position: absolute; top: 44px; left: 60px; right: 60px; display: flex; justify-content: space-between; }
+  .signs > * { width: 885px; height: 183px; filter: drop-shadow(0 14px 22px rgba(0,0,0,.5)); }
+  .signs img { display: block; }
+  .arc { box-sizing: border-box; border: 5px solid #fff; border-radius: 14px; background: #1A3357; display: flex; align-items: center; gap: 22px; padding: 0 24px 0 10px; }
+  .arc .badge { width: 156px; height: 156px; flex-shrink: 0; }
+  .ring { font-family: 'Barlow Condensed'; font-weight: 700; font-size: 19px; letter-spacing: 2.6px; fill: #fff; }
+  .arc .us { display: flex; align-items: center; gap: 12px; }
+  .arc .us b { background: #F4EEDF; border-radius: 11px; padding: 2px 20px; font: 400 37px/1.1 'Anton'; letter-spacing: 7px; color: #C12231; white-space: nowrap; }
+  .arc .us i { flex: 1; height: 28px; background: linear-gradient(#C12231 0 6px, transparent 6px 11px, #fff 11px 17px, transparent 17px 22px, #C12231 22px 28px); }
+  .arc .arcade { font: 400 116px/1 'Anton'; letter-spacing: 9px; transform: scaleX(1.24); transform-origin: left center; color: #fff; -webkit-text-stroke: 8px #C12231; paint-order: stroke fill; margin-top: 2px; white-space: nowrap; }
+  .arc .txt { flex: 1; position: relative; }
+  .arc .mini { position: absolute; right: 0; bottom: 6px; padding-left: 16px; border-left: 3px solid rgba(255,255,255,.35); }
+  .arc .mini div { display: flex; align-items: center; gap: 8px; font: 700 31px/1.1 'Barlow Condensed'; letter-spacing: 3px; color: #fff; }
+  .arc .mini svg { width: 18px; height: 18px; }
 
-  .left { position: absolute; top: 300px; left: 80px; width: 840px; }
+  .left { position: absolute; top: 296px; left: 80px; width: 840px; }
   .kicker { display: inline-block; padding: 8px 26px; background: #c12231; color: #fff; font-weight: 700; font-size: 34px;
     letter-spacing: 8px; text-transform: uppercase; border-radius: 6px; }
   .now { margin-top: 10px; font-family: 'Anton', sans-serif; font-size: 210px; line-height: 1; white-space: nowrap; color: #f4eedf;
@@ -31,16 +40,16 @@
   .addr { margin-top: 24px; font-weight: 700; font-size: 44px; letter-spacing: 4px; color: #8fe0f0; text-transform: uppercase; }
   .tag { margin-top: 6px; font-weight: 600; font-size: 32px; letter-spacing: 6px; color: #f4eedf; opacity: .85; text-transform: uppercase; }
 
-  .top { position: absolute; top: 300px; right: 70px; width: 860px; animation: nb-float 6s ease-in-out infinite; }
-  .top .frame { position: relative; padding: 14px; background: #1a3357; border-radius: 16px; box-shadow: 0 30px 60px rgba(0,0,0,.55); overflow: hidden; }
-  .top img { display: block; width: 100%; border-radius: 6px; }
-  .top .frame::after { content: ''; position: absolute; top: 0; bottom: 0; width: 30%;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent); animation: nb-shine 7s ease-in-out infinite; }
+  .play { position: absolute; top: 290px; right: 60px; width: 885px; height: 440px; display: flex; align-items: center; justify-content: center; gap: 56px;
+    background: #1A3357; border: 7px solid #f4eedf; border-radius: 22px; box-shadow: 0 30px 60px rgba(0,0,0,.5); }
+  .play .badge { width: 370px; height: 370px; animation: nb-float 6s ease-in-out infinite; }
+  .list div { display: flex; align-items: center; gap: 22px; font: 400 104px/1.2 'Anton'; letter-spacing: 3px; color: #fff; text-transform: uppercase; }
+  .list svg { width: 56px; height: 56px; }
 
-  .week { position: absolute; left: 60px; right: 60px; top: 815px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+  .week { position: absolute; left: 60px; right: 60px; top: 772px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
   .day { padding: 22px 26px; background: rgba(13,31,56,.88); border-radius: 14px; border-top: 7px solid #c12231; }
-  .day b { display: block; font-family: 'Anton', sans-serif; font-weight: 400; font-size: 46px; color: #fff; letter-spacing: 1px; text-transform: uppercase; line-height: 1.05; }
-  .day span { display: block; margin-top: 4px; font-weight: 600; font-size: 28px; color: #8fe0f0; letter-spacing: 1px; text-transform: uppercase; }
+  .day b { display: block; font-family: 'Anton', sans-serif; font-weight: 400; font-size: 54px; color: #fff; letter-spacing: 1px; text-transform: uppercase; line-height: 1.05; }
+  .day span { display: block; margin-top: 4px; font-weight: 700; font-size: 48px; color: #8fe0f0; white-space: nowrap; letter-spacing: 1px; text-transform: uppercase; }
 
   .foot { position: absolute; left: 0; right: 0; bottom: 0; height: 76px; padding: 0 60px; background: #f4eedf;
     display: flex; align-items: center; justify-content: space-between; }
@@ -52,26 +61,38 @@
 <div id="stage">
   <div class="waves"></div>
 
-  <div class="banner"><img src="uploads/cbb-bar-banner.webp" alt="Clearwater Beach Bar"></div>
-
-  <div class="left">
-    <div class="kicker">The wait is over</div>
-    <div class="now">Now Open</div>
-    <div class="addr">411 Mandalay Ave &#8226; Clearwater Beach</div>
-    <div class="tag">High Tides &amp; Good Vibes</div>
+  <div class="signs">
+    <div class="arc"><svg class="badge" viewBox="0 0 200 200">
+<defs><path id="t1" d="M31 100 A69 69 0 0 1 169 100"/><path id="b1" d="M19 100 A81 81 0 0 0 181 100"/></defs>
+<circle cx="100" cy="100" r="98" fill="#fff"/><circle cx="100" cy="100" r="93" fill="#1A3357"/><circle cx="100" cy="100" r="88" fill="none" stroke="#C12231" stroke-width="2"/><circle cx="100" cy="100" r="60" fill="#fff"/><circle cx="100" cy="100" r="56" fill="#F4EEDF"/>
+<text class="ring"><textPath href="#t1" startOffset="50%" text-anchor="middle">CLEARWATER BEACH</textPath></text><text class="ring"><textPath href="#b1" startOffset="50%" text-anchor="middle">FUN FOR ALL AGES</textPath></text>
+<path transform="translate(15.4 90.4) scale(0.8)" fill="#C12231" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/><path transform="translate(165.4 90.4) scale(0.8)" fill="#C12231" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+<g transform="translate(0 4)"><rect x="78" y="52" width="44" height="56" rx="3" fill="#fff" stroke="#1A3357" stroke-width="3"/><rect x="84" y="52" width="7" height="56" fill="#C12231"/><rect x="96.5" y="52" width="7" height="56" fill="#C12231"/><rect x="109" y="52" width="7" height="56" fill="#C12231"/><rect x="78" y="94" width="44" height="14" fill="#1A3357"/><path transform="translate(93.5 94.5) scale(0.54)" fill="#fff" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/><rect x="62" y="108" width="76" height="11" rx="5.5" fill="#1A3357"/><path d="M70 132h60M78 140h44" stroke="#C12231" stroke-width="4" stroke-linecap="round"/></g></svg><div class="txt"><div class="us"><b>UNCLE SAM&#39;S</b><i></i></div><div class="arcade">ARCADE</div><div class="mini"><div><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>CLAWS</div><div><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>PRIZES</div><div><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>GAMES</div></div></div></div>
+    <img src="uploads/cbb-storefront-sign.webp" alt="Clearwater Beach Bar">
   </div>
 
-  <div class="top"><div class="frame"><img src="uploads/cbb-tabletop.webp" alt="Beach Bar table top"></div></div>
+  <div class="left">
+    <div class="kicker">Arcade + Beach Bar</div>
+    <div class="now">Now Open</div>
+    <div class="addr">411 Mandalay Ave &#8226; Clearwater Beach</div>
+    <div class="tag">Play a game. Grab a drink.</div>
+  </div>
+
+  <div class="play"><svg class="badge" viewBox="0 0 200 200">
+<defs><path id="t2" d="M31 100 A69 69 0 0 1 169 100"/><path id="b2" d="M19 100 A81 81 0 0 0 181 100"/></defs>
+<circle cx="100" cy="100" r="98" fill="#fff"/><circle cx="100" cy="100" r="93" fill="#1A3357"/><circle cx="100" cy="100" r="88" fill="none" stroke="#C12231" stroke-width="2"/><circle cx="100" cy="100" r="60" fill="#fff"/><circle cx="100" cy="100" r="56" fill="#F4EEDF"/>
+<text class="ring"><textPath href="#t2" startOffset="50%" text-anchor="middle">CLEARWATER BEACH</textPath></text><text class="ring"><textPath href="#b2" startOffset="50%" text-anchor="middle">FUN FOR ALL AGES</textPath></text>
+<path transform="translate(15.4 90.4) scale(0.8)" fill="#C12231" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/><path transform="translate(165.4 90.4) scale(0.8)" fill="#C12231" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+<g transform="translate(0 4)"><rect x="78" y="52" width="44" height="56" rx="3" fill="#fff" stroke="#1A3357" stroke-width="3"/><rect x="84" y="52" width="7" height="56" fill="#C12231"/><rect x="96.5" y="52" width="7" height="56" fill="#C12231"/><rect x="109" y="52" width="7" height="56" fill="#C12231"/><rect x="78" y="94" width="44" height="14" fill="#1A3357"/><path transform="translate(93.5 94.5) scale(0.54)" fill="#fff" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/><rect x="62" y="108" width="76" height="11" rx="5.5" fill="#1A3357"/><path d="M70 132h60M78 140h44" stroke="#C12231" stroke-width="4" stroke-linecap="round"/></g></svg><div class="list"><div><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>Claws</div><div><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>Prizes</div><div><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>Games</div></div></div>
 
   <div class="week">
-    <div class="day"><b>Wednesday</b><span>$5 Superlyte</span></div>
-    <div class="day"><b>Thursday</b><span>THC Thursdays &#8226; 25% Off</span></div>
-    <div class="day"><b>Fri &amp; Sat</b><span>DJ 9PM&#8211;3AM &#8226; Shot Specials</span></div>
-    <div class="day"><b>Sunday</b><span>NFL Sunday Ticket &#8226; Buckets</span></div>
+    <div class="day"><b>Sun &#8211; Wed</b><span>2 PM &#8211; 10 PM</span></div>
+    <div class="day"><b>Thu &#8211; Sat</b><span>2 PM &#8211; Midnight</span></div>
+    <div class="day"><b>Sundays</b><span>NFL Sunday Ticket &#8226; Buckets</span></div>
   </div>
 
   <div class="foot">
-    <div>Wed&#8211;Fri 6PM <span class="red">&#9733;</span> Sat 4PM <span class="red">&#9733;</span> Sun Noon <span class="red">&#9733;</span> Til 3AM</div>
+    <div>High Tides &amp; Good Vibes <span class="red">&#9733;</span> Open Daily at 2 PM</div>
     <div class="red">@clearwaterbeachbarusa</div>
   </div>
 </div>
