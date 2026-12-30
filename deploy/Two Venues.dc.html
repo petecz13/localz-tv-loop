@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Localz + Clearwater Beach Bar</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700&family=Barlow+Semi+Condensed:wght@500;600&display=swap" rel="stylesheet">
 <style>
+  @font-face { font-family: 'Anton'; src: url('fonts/anton-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Barlow Condensed'; font-weight: 500 600; src: url('fonts/barlow-condensed-latin-600-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Barlow Condensed'; font-weight: 700; src: url('fonts/barlow-condensed-latin-700-normal.woff2') format('woff2'); }
+  .ring { font-family: 'Barlow Condensed'; font-weight: 700; font-size: 19px; letter-spacing: 2.6px; fill: #fff; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { background: #000; width: 100%; height: 100%; overflow: hidden; }
   #tv { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; margin: -540px 0 0 -960px; overflow: hidden;
@@ -77,14 +78,21 @@
 
   <!-- BEACH BAR -->
   <div class="col r">
-    <div class="logo">
-      <img src="uploads/cbb-logo-hd.webp" alt="Clearwater Beach Bar" style="width: 340px; height: 340px; border-radius: 50%; box-shadow: 0 0 0 5px #fff, 0 0 0 10px #C12231, 0 20px 40px rgba(0,0,0,0.5); animation: float 6s ease-in-out infinite; animation-delay: -3s;">
+    <div class="logo" style="gap: 44px;">
+      <img src="uploads/cbb-logo-hd.webp" alt="Clearwater Beach Bar" style="width: 310px; height: 310px; border-radius: 50%; box-shadow: 0 0 0 5px #fff, 0 0 0 10px #C12231, 0 20px 40px rgba(0,0,0,0.5); animation: float 6s ease-in-out infinite; animation-delay: -3s;">
+      <svg role="img" aria-label="Uncle Sam's Arcade" style="width: 330px; height: 330px; border-radius: 50%; box-shadow: 0 20px 40px rgba(0,0,0,0.5); animation: float 6s ease-in-out infinite; animation-delay: -1.5s;" viewBox="0 0 200 200">
+<defs><path id="t1" d="M31 100 A69 69 0 0 1 169 100"/><path id="b1" d="M19 100 A81 81 0 0 0 181 100"/></defs>
+<circle cx="100" cy="100" r="98" fill="#fff"/><circle cx="100" cy="100" r="93" fill="#1A3357"/><circle cx="100" cy="100" r="88" fill="none" stroke="#C12231" stroke-width="2"/><circle cx="100" cy="100" r="60" fill="#fff"/><circle cx="100" cy="100" r="56" fill="#F4EEDF"/>
+<text class="ring"><textPath href="#t1" startOffset="50%" text-anchor="middle">CLEARWATER BEACH</textPath></text><text class="ring"><textPath href="#b1" startOffset="50%" text-anchor="middle">FUN FOR ALL AGES</textPath></text>
+<path transform="translate(15.4 90.4) scale(0.8)" fill="#C12231" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/><path transform="translate(165.4 90.4) scale(0.8)" fill="#C12231" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+<g transform="translate(0 4)"><rect x="78" y="52" width="44" height="56" rx="3" fill="#fff" stroke="#1A3357" stroke-width="3"/><rect x="84" y="52" width="7" height="56" fill="#C12231"/><rect x="96.5" y="52" width="7" height="56" fill="#C12231"/><rect x="109" y="52" width="7" height="56" fill="#C12231"/><rect x="78" y="94" width="44" height="14" fill="#1A3357"/><path transform="translate(93.5 94.5) scale(0.54)" fill="#fff" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/><rect x="62" y="108" width="76" height="11" rx="5.5" fill="#1A3357"/><path d="M70 132h60M78 140h44" stroke="#C12231" stroke-width="4" stroke-linecap="round"/></g></svg>
     </div>
-    <div class="kicker" style="color: #ff9aa3;">Beach Bar &#8226; Now Open</div>
+    <div class="kicker" style="color: #ff9aa3; white-space: nowrap; letter-spacing: 6px; font-size: 34px; font-weight: 700; margin-top: 52px;">Beach Bar + Uncle Sam&#39;s Arcade</div>
     <div class="city">Clearwater Beach</div>
     <div class="addr">411 Mandalay Ave</div>
     <div class="rule" style="background: #C12231;"></div>
-    <div class="feat">Open Til 3AM <i style="background:#C12231"></i> DJ Fri &amp; Sat <i style="background:#C12231"></i> Sunday Ticket</div>
+    <div class="feat">Sun&#8211;Wed 2PM&#8211;10PM <i style="background:#ff6b77"></i> Thu&#8211;Sat 2PM&#8211;Midnight</div>
+    <div class="feat" style="margin-top: 12px; color: #8fd3f4;">Claws <i style="background:#ff6b77"></i> Prizes <i style="background:#ff6b77"></i> Games <i style="background:#ff6b77"></i> Sunday Ticket</div>
   </div>
 
   <!-- footer -->
